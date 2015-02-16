@@ -3,9 +3,8 @@
 # UDP4500_Canceller
 
 # 目的
-VPN機能付きUPnP対応ルータ配下で
-どこでもMyMacとVPN機能を併用するために
-UPnP設定を調整する。
+VPN機能付きUPnP対応ルータ配下でどこでもMyMacとVPN機能を併用するためにUPnP設定を調整する。
+ルータ&AirMac機器と同一NW内に本スクリプト実行端末(Mac or RaspberryPi)を想定
 
 ### 想定する具体的環境
 - フレッツ光HGW「PR-500MI」
@@ -13,6 +12,8 @@ UPnP設定を調整する。
   - VPNサーバ機能が有効
 - Apple TimeCapsule
   - どこでもMyMac機能(ファイル共有)が有効
+- Raspberry Pi
+  - 本スクリプトをcrondで定期実行
 
 # 使い方
 `UDP4500_Canceller.php [options]`
