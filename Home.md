@@ -74,6 +74,9 @@ AirMacExpressはポート4501なので外部NWから接続できる。
 
 RaspberryPi上で本スクリプトを実行すると、TimeCapsule宛の4500を削除し
 ダミー設定を追加する。
+このときのService Descriptionはupnpcコマンドのバージョンによって異なる。
+Mac brew版(-eオプションが使える場合)は「UDP4500 Canceller」、
+RaspberryPi apt-get版(-eオプションが使えない場合)は「libminiupnpc」となる。
 
 3.その後のOK状態
 
