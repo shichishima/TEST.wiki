@@ -3,16 +3,18 @@
 # UDP4500_Canceller
 
 # 目的
-VPN機能付きUPnP対応ルータ配下でどこでもMyMacとVPN機能を併用するためにUPnP設定を調整する。
-ルータ&AirMac機器と同一NW内に本スクリプト実行端末(Mac or RaspberryPi)を想定
+VPN機能付きUPnP対応ルータ配下でどこでもMyMac(Back To My Mac; BTMM)とVPN機能を併用するためにUPnP設定を調整する。
+ルータ&AirMac機器と同一NW内にある別端末(Mac or RaspberryPiを想定)上で本スクリプトを実行する。
 
 ### 想定する具体的環境
 - フレッツ光HGW「PR-500MI」
   - PPPoEが動いている
   - VPNサーバ機能が有効
 - Apple TimeCapsule
+  - PR-500MI配下
   - どこでもMyMac機能(ファイル共有)が有効
 - Raspberry Pi
+  - PR-500MI配下、TImeCapsuleと同一サブネット内。
   - 本スクリプトをcrondで定期実行
 
 # 使い方
@@ -85,7 +87,6 @@ RaspberryPi上で本スクリプトを実行すると、TimeCapsule宛の4500を
 TimeCapsuleは、まず以前のポート(UDP4500)での更新を試みる。
 しかしルータからは別サービスにて使用中との応答があるため、
 ポート番号を+1しながら最初の空きポートである4502を利用することとなる。
-
 
 
 
