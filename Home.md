@@ -72,7 +72,6 @@ AirMacExpressはポート4501なので外部NWから接続できる。
 ### 2. 本スクリプトを実行
 
 |プロトコル|WAN側ポート||LAN側端末|LAN側端末の宛先ポート|サービス名|
-|:--:|:--:|:--:|:--:|:--:|:--:|
 |UDP|4500|→|RaspberryPi|4500|libminiupnpc|
 |UDP|4501|→|AirMacExpress|4500|iC4501|
 
