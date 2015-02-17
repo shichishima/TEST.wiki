@@ -91,6 +91,7 @@ RaspberryPi apt-get版(-eオプションが使えない場合)は「libminiupnpc
 |UDP|4502|→|TimeCapsule|4500|iC4502|
 
 その後放置するとTimeCapsuleのUPnP更新動作がおきる。
+(更新間隔＝約59分)
 TimeCapsuleは、まず以前のポート(UDP4500)での更新を試みる。
 しかしルータからは別サービスにて使用中との応答があるため、
 ポート番号を+1しながら最初の空きポートを探す。
