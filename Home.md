@@ -15,7 +15,7 @@ VPN機能付きUPnP対応ルータ配下でどこでもMyMac(Back To My Mac; BTM
   - どこでもMyMac機能(ファイル共有)が有効
 - Raspberry Pi
   - PR-500MI配下、TImeCapsuleと同一サブネット内。
-  - 本スクリプトをcrondで定期実行
+  - 本スクリプトをcronで定期実行
 
 # 使い方
 `UDP4500_Canceller.php [options]`
@@ -60,10 +60,11 @@ PR-500MIのVPN機能が有効である場合にはVPN機能自身がUDP4500を�
 |UDP|4500|→|TimeCapsule|4500|iC4500|
 |UDP|4501|→|AirMacExpress|4500|iC4501|
 
-TimeCapsule宛のどこでもMyMac用通信が4500/UDPを使っている。
-VPNと競合し使えない。
+外部NWからTimeCapsule宛のどこでもMyMac用通信が4500/UDPを使うようにポートマッピング設定されている。
+しかし、この設定項目はVPNと競合し使えない。
+(ルータ機器による。PR-500MIはUPnPポートマッピング設定状態よりもVPNサーバ機能が優先する)
 AirMacExpressはポート4501なので外部NWから接続できる。
-(AirMacユーティリティーから接続でき、設定変更画面を開ける)
+(AirMacユーティリティーから接続でき、設定変更画面を開くことができる)
 
 2.本スクリプトを実行
 
@@ -72,9 +73,8 @@ AirMacExpressはポート4501なので外部NWから接続できる。
 |UDP|4500|→|RaspberryPi|4500|libminiupnpc|
 |UDP|4501|→|AirMacExpress|4500|iC4501|
 
-RaspberryPi上で本スクリプトを実行すると、TimeCapsule宛の4500を削除し
-ダミー設定を追加する。
-このときのService Descriptionはupnpcコマンドのバージョンによって異なる。
+RaspberryPi上で本スクリプトを実行すると、TimeCapsule宛の4500を削除しダミー設定を追加する。
+このとき設定されるService Descriptionは使用するupnpcコマンドのバージョンによって異なる。
 Mac brew版(-eオプションが使える場合)は「UDP4500 Canceller」、
 RaspberryPi apt-get版(-eオプションが使えない場合)は「libminiupnpc」となる。
 
@@ -89,7 +89,8 @@ RaspberryPi apt-get版(-eオプションが使えない場合)は「libminiupnpc
 その後放置するとTimeCapsuleのUPnP更新動作がおきる。
 TimeCapsuleは、まず以前のポート(UDP4500)での更新を試みる。
 しかしルータからは別サービスにて使用中との応答があるため、
-ポート番号を+1しながら最初の空きポートである4502を利用することとなる。
+ポート番号を+1しながら最初の空きポートを探す。
+この例では4502を利用することとなる。
 
 この状態で放置すると、次回のTimeCapsuleのUPnP更新動作は4502に対して更新を試みる。
 一発で成功し、引き続きUDP4502にて待ち受けることとなる。
